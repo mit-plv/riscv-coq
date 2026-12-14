@@ -27,7 +27,7 @@ Require Import riscv.Utility.MonadNotations.
 Require Import riscv.Spec.Decode.
 
 Notation Register := BinInt.Z (only parsing).
-Notation "'ReturnSome' x" := (Return (Some x)) (at level 100).
+Notation "'ReturnSome' x" := (Return (Some x)) (at level 60).
 
 Section WithMonad.
   Context {M : Type -> Type} {MM : Monad M}.
