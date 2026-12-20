@@ -67,6 +67,7 @@ Proof.
   all: unfold verify, verify_iset.
   all: split;
     [|repeat match goal with
+             | H: context[bitSlice] |- _ => clear H
              | H: bitwidth _ = _ |- _ => unfold bitwidth in H
              end;
       unfold supportsM, supportsA, supportsF in *;
@@ -98,8 +99,9 @@ Proof.
               | |- _ <= signExtend _ _ < _ =>
                 unfold signExtend;
                 match goal with
-                | |- context[Z.smodulo ?z ?m] => pose proof (Z.smod_pos_bound z m ltac:(reflexivity))
+                | |- context[Z.smodulo ?z ?m] => pose proof (Z.smod_pos_bound z m ltac:(reflexivity)) as Hbound
                 end;
+                clear -Hbound;
                 Lia.lia
               | |- _ /\ _ => split
               | |- ?x <= ?y => isConst x; isConst y; cbv; discriminate 1
